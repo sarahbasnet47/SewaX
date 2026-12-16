@@ -62,35 +62,67 @@ export const getmypost = async (req, res) => {
 };
 export const deletepost = async (req, res) => {
   try {
-    const id = Number(req.params.postid);
-    const result = await deleteallservices(id);
+    const postid = Number(req.params.postid);
+    const userid = Number(req.user.id);
 
-    if (result[0].affectedRows === 0) {
-      res.status(404).json({ message: "post not found" });
+    if (!Number.isInteger(postid) || postid <= 0) {
+      return res.status(400).json({ message: "Invalid post ID" });
     }
-    res.json({ message: "post deleted successfully" });
+
+    const result = await deleteallservices(postid, userid);
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "Post not found or you are not authorized to delete it",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Post deleted successfully",
+    });
   } catch (error) {
-    res.send({ message: "something went wrong" });
+    console.error(error);
+    return res.status(500).json({ message: "Something went wrong" });
   }
 };
 export const updatepost = async (req, res) => {
   try {
     const postid = Number(req.params.id);
+    const userid = Number(req.user.id);
+
     const { title, description, location, budget } = req.body || {};
-    const updatepost = await updatepostservices(
+
+    if (!Number.isInteger(postid) || postid <= 0) {
+      return res.status(400).json({ message: "Invalid post ID" });
+    }
+
+    if (!title || !description) {
+      return res.status(400).json({
+        message: "Title and description are required",
+      });
+    }
+
+    const result = await updatepostservices(
       title,
       description,
       location,
       budget,
       postid,
+      userid,
     );
-    if (updatepost.affectedRows === 0) {
-      return res.status(400).json({ message: "unable to update post" });
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "Post not found or you are not authorized to update it",
+      });
     }
-    return res.status(200).json({ message: "update post successfully" });
+
+    return res.status(200).json({
+      message: "Post updated successfully",
+    });
   } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: "something went wrong" });
+    console.error(error);
+    return res.status(500).json({ message: "Something went wrong" });
   }
 };
 export const getpostbyid = async (req, res) => {

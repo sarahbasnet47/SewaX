@@ -145,37 +145,7 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-[#F7F5EF] text-[#343830]">
       {/* ================= HEADER ================= */}
-      <header className="border-b border-[#E7E2D7] bg-white">
-        <div className="flex items-center justify-between px-5 py-4 md:px-8">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[#245747]">
-              SEW<span className="text-[#D97757]">AX</span>
-            </h1>
-            <p className="text-sm text-[#777A70]">Admin Dashboard</p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              aria-label="Notifications"
-              className="rounded-full p-3 text-[#565950] transition hover:bg-[#F7F5EF] hover:text-[#245747]"
-            >
-              <FaBell className="text-lg" />
-            </button>
-
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#245747] font-bold text-white">
-                A
-              </div>
-              <div className="hidden sm:block">
-                <p className="text-sm font-semibold text-[#343830]">Admin</p>
-                <p className="text-xs text-[#777A70]">Administrator</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
+     
       <main className="mx-auto max-w-[1600px] p-4 md:p-8">
         {/* ================= WELCOME ================= */}
         <section className="relative mb-8 overflow-hidden rounded-2xl bg-[#245747] p-6 shadow-sm md:p-8">

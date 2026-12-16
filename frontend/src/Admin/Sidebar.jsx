@@ -13,6 +13,8 @@ import {
 } from "react-icons/fa";
 
 import { useLogoutMutation } from "../../redux/features/UserSlice";
+import LogoutModal from "../Components/shared.jsx/LogoutModal";
+import { toast } from "react-toastify";
 
 const menus = {
   admin: [
@@ -73,6 +75,7 @@ const menus = {
 
 function Sidebar() {
   const navigate = useNavigate();
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [logout, { isLoading }] = useLogoutMutation();
 
   // Read logged-in user
@@ -83,8 +86,6 @@ function Sidebar() {
       return {};
     }
   });
-
-
 
   // Get role and username
   const role = user.role?.toLowerCase() || "user";
@@ -100,73 +101,71 @@ function Sidebar() {
       // Clear locally stored login data
       localStorage.removeItem("user");
 
-      alert("Logout successful");
+      toast.success("logout successfully");
       navigate("/login", { replace: true });
     } catch (error) {
+      toast.error("logout failed");
       console.log("LOGOUT ERROR:", error);
-      alert("Logout failed");
     }
   };
 
   return (
-    <aside className="w-64 min-h-screen bg-gray-900 text-white shrink-0">
-      {/* Logo */}
-      <div className="px-6 py-6 border-b border-gray-700">
-        <h1 className="text-3xl font-bold">
-          SEW<span className="text-secondary">AX</span>
-        </h1>
+    <>
+      <aside  className="w-64 min-h-screen bg-gray-900 text-white shrink-0 ">
+        {/* Logo */}
+        <div className="px-6 py-6 border-b border-gray-700">
+          <h1 className="text-3xl font-bold">
+            SEW<span className="text-secondary">AX</span>
+          </h1>
 
-        <p className="text-sm text-gray-400 mt-1 capitalize">{role} Panel</p>
-      </div>
-
-      {/* User Profile */}
-      <div className="px-6 py-5 border-b border-gray-700">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center font-bold uppercase">
-            {username.charAt(0)}
-          </div>
-
-          <div className="min-w-0">
-            <p className="font-semibold truncate">{username}</p>
-            <p className="text-xs text-gray-400 capitalize">{role}</p>
-          </div>
+          <p className="text-sm text-gray-400 mt-1 capitalize">{role} Panel</p>
         </div>
+
+        {/* User Profile */}
+
+        {/* Dynamic Menu */}
+        <nav className="p-4">
+          <p className="text-xs uppercase text-gray-500 px-3 mb-3">Main Menu</p>
+
+          {sidebarMenus.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="flex items-center gap-3 px-4 py-3 rounded-lg mb-2 text-gray-300 hover:bg-blue-600 hover:text-white transition-colors"
+              >
+                <Icon />
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
+
+          {/* Divider */}
+          <div className="border-t border-gray-700 my-5" />
+
+          {/* Logout */}
+          <button
+            type="button"
+            onClick={() => setShowLogoutModal(true)}
+            disabled={isLoading}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-400 hover:bg-red-600 hover:text-white disabled:opacity-50 transition-colors"
+          >
+            <FaSignOutAlt />
+            <span>{isLoading ? "Logging out..." : "Logout"}</span>
+          </button>
+        </nav>
+      </aside>
+      <div>
+        {showLogoutModal && (
+          <LogoutModal
+            onCancel={(e) => setShowLogoutModal(false)}
+            onLogout={handleLogout}
+          />
+        )}
       </div>
-
-      {/* Dynamic Menu */}
-      <nav className="p-4">
-        <p className="text-xs uppercase text-gray-500 px-3 mb-3">Main Menu</p>
-
-        {sidebarMenus.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.path}
-              to={item.path}
-              className="flex items-center gap-3 px-4 py-3 rounded-lg mb-2 text-gray-300 hover:bg-blue-600 hover:text-white transition-colors"
-            >
-              <Icon />
-              <span>{item.name}</span>
-            </Link>
-          );
-        })}
-
-        {/* Divider */}
-        <div className="border-t border-gray-700 my-5" />
-
-        {/* Logout */}
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={isLoading}
-          className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-400 hover:bg-red-600 hover:text-white disabled:opacity-50 transition-colors"
-        >
-          <FaSignOutAlt />
-          <span>{isLoading ? "Logging out..." : "Logout"}</span>
-        </button>
-      </nav>
-    </aside>
+    </>
   );
 }
 

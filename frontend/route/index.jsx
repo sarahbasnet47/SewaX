@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
-import { PrivateRoutes } from "./Privateroute";
-import { PublicRoutes } from "./publicroute";
+import { PrivateRoutes, VendorRoutes } from "./Privateroute";
+import { PublicRoutes } from "./Publicroute";
 
-const router = createBrowserRouter([PublicRoutes, PrivateRoutes]);
+
+const router = createBrowserRouter([PublicRoutes, PrivateRoutes,VendorRoutes]);
 export default router;

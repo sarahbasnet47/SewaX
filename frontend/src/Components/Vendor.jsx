@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -33,13 +32,11 @@ function Vendor() {
   // Loading
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-[#F7F5EF]">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-[#245747] border-t-transparent"></div>
 
-          <p className="mt-4 text-gray-600 text-lg">
-            Loading vendors...
-          </p>
+          <p className="mt-4 text-lg text-gray-600">Loading vendors...</p>
         </div>
       </div>
     );
@@ -48,9 +45,9 @@ function Vendor() {
   // Error
   if (isError) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center max-w-md">
-          <h2 className="text-xl font-bold text-red-600 mb-2">
+      <div className="flex min-h-screen items-center justify-center bg-[#F7F5EF] px-4">
+        <div className="max-w-md rounded-xl border border-red-200 bg-red-50 p-6 text-center">
+          <h2 className="mb-2 text-xl font-bold text-red-600">
             Failed to load vendors
           </h2>
 
@@ -63,56 +60,48 @@ function Vendor() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-
+    <div className="min-h-screen bg-[#F7F5EF]">
       {/* Hero Section */}
-      <section className="bg-linear-to-r from-blue-700 to-blue-500 text-white py-16">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-
-          <div className="flex justify-center mb-4">
-            <div className="bg-white/20 p-4 rounded-full">
-              <FaStore className="text-4xl" />
+      <section className="bg-[#245747] py-16 text-white">
+        <div className="mx-auto max-w-7xl px-6 text-center">
+          <div className="mb-4 flex justify-center">
+            <div className="rounded-full bg-white/10 p-4">
+              <FaStore className="text-4xl text-[#F4E8D5]" />
             </div>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Find a Vendor
-          </h1>
+          <h1 className="mb-4 text-4xl font-bold md:text-5xl">Find a Vendor</h1>
 
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-lg leading-7 text-white/80">
             Find trusted vendors and explore the services they provide.
           </p>
-
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="max-w-7xl mx-auto px-6 py-12">
-
+      <section className="mx-auto max-w-7xl px-6 py-12">
         {/* Search Box */}
-        <div className="max-w-2xl mx-auto mb-10">
+        <div className="mx-auto mb-10 max-w-2xl">
           <div className="relative">
-
-            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+            <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#245747]" />
 
             <input
               type="text"
               placeholder="Search vendor by name, address or phone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-12 pr-5 py-4 bg-white border border-gray-200 rounded-xl shadow-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-[#E7E2D7] bg-white py-4 pl-12 pr-5 shadow-sm outline-none transition focus:border-[#245747] focus:ring-2 focus:ring-[#245747]/10"
             />
-
           </div>
         </div>
 
         {/* Vendor Count */}
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-800">
+          <h2 className="text-2xl font-bold text-[#245747]">
             Available Vendors
           </h2>
 
-          <p className="text-gray-500 mt-1">
+          <p className="mt-1 text-gray-500">
             {filteredVendors.length} vendor
             {filteredVendors.length !== 1 ? "s" : ""} found
           </p>
@@ -120,36 +109,33 @@ function Vendor() {
 
         {/* No Vendors */}
         {filteredVendors.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-sm p-12 text-center">
-            <FaStore className="text-5xl text-gray-300 mx-auto mb-4" />
+          <div className="rounded-2xl border border-[#E7E2D7] bg-white p-12 text-center shadow-sm">
+            <FaStore className="mx-auto mb-4 text-5xl text-[#E7E2D7]" />
 
-            <h3 className="text-xl font-semibold text-gray-700">
+            <h3 className="text-xl font-semibold text-[#245747]">
               No vendors found
             </h3>
 
-            <p className="text-gray-500 mt-2">
+            <p className="mt-2 text-gray-500">
               Try searching with a different name or location.
             </p>
           </div>
         ) : (
           /* Vendor Cards */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredVendors.map((vendor) => (
               <div
                 key={vendor.id}
-                className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-lg transition duration-300"
+                className="rounded-2xl border border-[#E7E2D7] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
-
                 {/* Vendor Icon */}
-                <div className="flex items-center gap-4 mb-5">
-
-                  <div className="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center">
+                <div className="mb-5 flex items-center gap-4">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E7EDE7] text-[#245747]">
                     <FaStore className="text-2xl" />
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-gray-800">
+                    <h3 className="text-xl font-bold text-[#245747]">
                       {vendor.name}
                     </h3>
 
@@ -157,50 +143,38 @@ function Vendor() {
                       Vendor ID: {vendor.id}
                     </p>
                   </div>
-
                 </div>
 
                 {/* Vendor Information */}
-                <div className="space-y-3 mb-6">
-
+                <div className="mb-6 space-y-3">
                   <div className="flex items-center gap-3 text-gray-600">
-                    <FaMapMarkerAlt className="text-blue-500" />
+                    <FaMapMarkerAlt className="shrink-0 text-[#B45F43]" />
 
-                    <span>
-                      {vendor.address || "Address not available"}
-                    </span>
+                    <span>{vendor.address || "Address not available"}</span>
                   </div>
 
                   <div className="flex items-center gap-3 text-gray-600">
-                    <FaPhone className="text-blue-500" />
+                    <FaPhone className="shrink-0 text-[#B45F43]" />
 
-                    <span>
-                      {vendor.number || "Phone not available"}
-                    </span>
+                    <span>{vendor.number || "Phone not available"}</span>
                   </div>
-
                 </div>
 
                 {/* View Vendor Button */}
                 <Link
                   to={`/vendor/${vendor.id}`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#245747] px-5 py-3 font-semibold text-white transition hover:bg-[#193F33]"
                 >
                   View Vendor
-
                   <FaArrowRight className="text-sm" />
                 </Link>
-
               </div>
             ))}
-
           </div>
         )}
-
       </section>
     </div>
   );
 }
 
 export default Vendor;
-

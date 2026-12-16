@@ -1,5 +1,3 @@
-
-
 import {
   addpostservice,
   getallservices,
@@ -8,6 +6,7 @@ import {
   getservicebyslugservices,
   updateserviceservices,
 } from "../services/Service.js";
+import { generateSlug } from "../utils/sluggenerator.js";
 // CREATE SERVICE
 export const createservice = async (req, res) => {
   try {
@@ -19,13 +18,9 @@ export const createservice = async (req, res) => {
       });
     }
 
-    const service = await addpostservice(name, description);
+    const slug = generateSlug(name);
 
-    if (service.affectedRows === 0) {
-      return res.status(500).json({
-        message: "unable to create service",
-      });
-    }
+    const service = await addpostservice(name, description, slug);
 
     return res.status(201).json({
       message: "service created successfully",
@@ -33,12 +28,13 @@ export const createservice = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
+
     return res.status(500).json({
       message: "something went wrong",
+      error: error.message,
     });
   }
 };
-
 // GET ALL SERVICES
 export const getservices = async (req, res) => {
   try {
@@ -82,31 +78,33 @@ export const getservicebyid = async (req, res) => {
 };
 
 // GET SERVICE BY SLUG
+
 export const getservicebyslug = async (req, res) => {
   try {
     const { slug } = req.params;
 
-    console.log("slug received:", slug);
+    console.log("Received slug:", slug);
 
     const result = await getservicebyslugservices(slug);
 
-    console.log(result);
+    console.log("Query result:", result);
 
-    if (result.length === 0) {
+    if (!result || result.length === 0) {
       return res.status(404).json({
-        message: "service not found",
+        message: "Service not found",
       });
     }
 
     return res.status(200).json({
-      message: "service fetched successfully",
+      message: "Service fetched successfully",
       service: result[0],
     });
   } catch (error) {
-    console.log(error);
+    console.error("GET SERVICE BY SLUG ERROR:", error);
 
     return res.status(500).json({
-      message: "something went wrong",
+      message: "Database error",
+      error: error.message,
     });
   }
 };
@@ -161,8 +159,12 @@ export const deleteservice = async (req, res) => {
       message: "service deleted successfully",
     });
   } catch (error) {
-    console.log(error);
-
+    if (error.code === "ER_ROW_IS_REFERENCED_2") {
+      return res.status(409).json({
+        message:
+          "Cannot delete this service because vendors are associated with it. Please reassign or remove those vendors before deleting the service.",
+      });
+    }
     return res.status(500).json({
       message: "something went wrong",
     });

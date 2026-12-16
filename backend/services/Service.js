@@ -1,8 +1,13 @@
 import db from "../config/db.js";
 
-export const addpostservice = async (name, description) => {
-  const query = "INSERT INTO services(name,description) VALUES (?,?)";
-  const [result] = await db.execute(query, [name, description]);
+export const addpostservice = async (name, description, slug) => {
+  const query = `
+    INSERT INTO services(name, description, slug)
+    VALUES (?, ?, ?)
+  `;
+
+  const [result] = await db.execute(query, [name, description, slug]);
+
   return result;
 };
 export const getallservices = async () => {
@@ -18,7 +23,7 @@ export const getservicebyidservices = async (serviceid) => {
 export const getservicebyslugservices = async (slug) => {
   const query = `
     SELECT *
-    FROM service_posts
+    FROM services
     WHERE slug = ?
   `;
 

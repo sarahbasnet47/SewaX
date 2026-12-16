@@ -5,6 +5,7 @@ export const servicesSlice = createApi({
 
   baseQuery: fetchBaseQuery({
     baseUrl: import.meta.env.VITE_API_URL,
+    credentials: "include",
   }),
 
   endpoints: (builder) => ({
@@ -33,11 +34,11 @@ export const servicesSlice = createApi({
       }),
     }),
     //getservicebyslug
-    getServicebySlug:builder.query({
-      query:(slug)=>({
-        url:`/service/getbyslug/${slug}`,
-        method:"GET",
-      })
+    getServicebySlug: builder.query({
+      query: (slug) => ({
+        url: `/service/getbyslug/${slug}`,
+        method: "GET",
+      }),
     }),
 
     // UPDATE SERVICE

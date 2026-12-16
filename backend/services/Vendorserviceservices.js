@@ -1,63 +1,49 @@
 import db from "../config/db.js";
 
 export const createvendorserviceservices = async (
-  vendor_id,
+  user_id,
   slug,
   title,
   description,
   location,
   price,
-) => {
-  const query =
-    "INSERT INTO vendor_service_posts(vendor_id,slug,title,description,location,price) VALUES (?,?,?,?,?,?)";
-  const [result] = await db.execute(query, [
-    vendor_id,
-    slug,
-    title,
-    description,
-    location,
-    price,
-  ]);
-  return result;
-};
-//deletevendorservice
-export const deletevendorserviceservcies = async (id) => {
-  const query = "DELETE FROM vendor_service_posts WHERE id=?";
-  const [result] = await db.execute(query, [id]);
-  return result;
-};
-export const updatevendorserviceservices = async (
-  vendor_id,
-  slug,
-  title,
-  description,
-  location,
-  price,
-  id,
 ) => {
   const query = `
-    UPDATE vendor_service_posts
-    SET vendor_id = ?,
-        slug = ?,
-        title = ?,
-        description = ?,
-        location = ?,
-        price = ?
-    WHERE id = ?
+    INSERT INTO vendor_service_posts
+    (vendor_id, slug, title, description, location, price)
+    SELECT id, ?, ?, ?, ?, ?
+    FROM vendors
+    WHERE user_id = ?
   `;
 
   const [result] = await db.execute(query, [
-    vendor_id,
     slug,
     title,
     description,
     location,
     price,
-    id,
+    user_id,
   ]);
 
   return result;
 };
+
+//deletevendorservice
+
+export const deletevendorserviceservcies = async (id, user_id) => {
+  const query = `
+    DELETE vsp
+    FROM vendor_service_posts AS vsp
+    JOIN vendors AS v
+      ON vsp.vendor_id = v.id
+    WHERE vsp.id = ? AND v.user_id = ?
+  `;
+
+  const [result] = await db.execute(query, [id, user_id]);
+
+  return result;
+};
+
 export const getvendorservicebyidservices = async (id) => {
   const query = `SELECT * FROM vendor_service_posts WHERE id=?`;
   const [result] = await db.execute(query, [id]);
@@ -83,6 +69,41 @@ export const getmyvendorserviceservices = async (user_id) => {
   `;
 
   const [result] = await db.execute(query, [user_id]);
+
+  return result;
+};
+
+export const updatevendorserviceservices = async (
+  user_id,
+  slug,
+  title,
+  description,
+  location,
+  price,
+  id,
+) => {
+  const query = `
+    UPDATE vendor_service_posts AS vsp
+    JOIN vendors AS v
+      ON vsp.vendor_id = v.id
+    SET
+      vsp.slug = ?,
+      vsp.title = ?,
+      vsp.description = ?,
+      vsp.location = ?,
+      vsp.price = ?
+    WHERE vsp.id = ? AND v.user_id = ?
+  `;
+
+  const [result] = await db.execute(query, [
+    slug,
+    title,
+    description,
+    location,
+    price,
+    id,
+    user_id,
+  ]);
 
   return result;
 };
